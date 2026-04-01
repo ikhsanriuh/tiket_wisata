@@ -50,7 +50,7 @@ require_once '../includes/header.php';
             <th class="text-center">Metode</th>
             <th class="text-center">Status</th>
             <th>Tanggal</th>
-            <th width="70" class="text-center">Aksi</th>
+            <th width="110" class="text-center">Aksi</th>
           </tr>
         </thead>
         <tbody>
@@ -90,11 +90,19 @@ require_once '../includes/header.php';
             </td>
             <td style="font-size:.78rem;"><?= $row['tanggal'] ? date('d/m/Y H:i', strtotime($row['tanggal'])) : '-' ?></td>
             <td class="text-center">
-              <button class="btn-danger-custom"
-                onclick="hapusTransaksi(<?= $row['id_transaksi'] ?>, '<?= addslashes($row['kode_transaksi'] ?? '') ?>')"
-                title="Hapus">
-                <i class="fa fa-trash"></i>
-              </button>
+              <div class="d-flex gap-1 justify-content-center">
+                <a href="edit.php?id=<?= $row['id_transaksi'] ?>"
+                   class="btn-warning-custom" title="Edit"
+                   style="padding:5px 10px;font-size:.78rem;">
+                  <i class="fa fa-edit"></i>
+                </a>
+                <button class="btn-danger-custom"
+                  onclick="hapusTransaksi(<?= $row['id_transaksi'] ?>, '<?= addslashes($row['kode_transaksi'] ?? '') ?>')"
+                  title="Hapus"
+                  style="padding:5px 10px;font-size:.78rem;">
+                  <i class="fa fa-trash"></i>
+                </button>
+              </div>
             </td>
           </tr>
           <?php endwhile;
@@ -113,10 +121,10 @@ require_once '../includes/header.php';
 </div>
 
 <?php
-$extra_js = <<<JS
+$extra_js = <<<'JS'
 <script>
 $(document).ready(function() {
-  \$('#tabelTransaksi').DataTable({
+  $('#tabelTransaksi').DataTable({
     language: { url: 'https://cdn.datatables.net/plug-ins/1.13.8/i18n/id.json' },
     pageLength: 10,
     responsive: true,
@@ -131,7 +139,7 @@ $(document).ready(function() {
 function hapusTransaksi(id, kode) {
   Swal.fire({
     title: 'Hapus Transaksi?',
-    html: \`Yakin hapus transaksi <strong>\${kode}</strong>?<br><small class="text-muted">Tindakan ini tidak dapat dibatalkan.</small>\`,
+    html: `Yakin hapus transaksi <strong>${kode}</strong>?<br><small class="text-muted">Tindakan ini tidak dapat dibatalkan.</small>`,
     icon: 'warning',
     showCancelButton: true,
     confirmButtonColor: '#ef4444',
