@@ -1,6 +1,6 @@
 <?php
 require_once '../config/koneksi.php';
-if (!isset($_SESSION['user_id'])) { header('Location: ../auth/login.php'); exit; }
+if (!isset($_SESSION['useaja'])) { header('Location: ../auth/login.php'); exit; }
 
 $id = (int)($_GET['id'] ?? 0);
 if (!$id) { header('Location: index.php'); exit; }
